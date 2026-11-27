@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8fd">
+    <meta name="description" content="Fanny is a clean, customizable web browsing interface.">
+    <title>Fanny — a little more room to browse</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%232d69e8'/%3E%3Cpath d='M23 10h-4a5 5 0 0 0-5 5v15h5V21h7v-4h-7v-2a1 1 0 0 1 1-1h3z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="browser">
+      <header class="browser-header">
+        <div class="tab-row" aria-label="Browser tabs">
+          <a class="brand-mark" href="#" aria-label="Fanny home" title="Fanny home">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="currentColor"/><path d="M23 10h-4a5 5 0 0 0-5 5v15h5V21h7v-4h-7v-2a1 1 0 0 1 1-1h3z" fill="white"/></svg>
+          </a>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Open tabs"></div>
+          <button class="icon-button new-tab-button" id="new-tab" type="button" aria-label="Open a new tab" title="New tab (Ctrl+T)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="menu-anchor">
+            <button class="icon-button header-menu-button" id="tabs-menu-button" type="button" aria-label="Tab options" aria-haspopup="menu" aria-expanded="false" title="Tab options">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            </button>
+            <div class="popover menu-popover" id="tabs-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-tab-action="close-active">Close current tab</button>
+              <button type="button" role="menuitem" data-tab-action="close-others">Close other tabs</button>
+              <button type="button" role="menuitem" data-tab-action="close-all">Close all tabs</button>
+            </div>
+          </div>
+          <div class="window-controls" aria-hidden="true">
+            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+          </div>
+        </div>
+        <div class="toolbar">
+          <nav class="navigation" aria-label="Page navigation">
+            <button class="icon-button nav-button" id="back-button" type="button" aria-label="Go back" title="Back (Alt+Left)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="icon-button nav-button" id="forward-button" type="button" aria-label="Go forward" title="Forward (Alt+Right)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button class="icon-button nav-button" id="reload-button" type="button" aria-label="Reload page" title="Reload (Ctrl+R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.6 9A8 8 0 0 1 18 6l2 2M4 17v-5h5m10.4 3A8 8 0 0 1 6 18l-2-2"/></svg>
+            </button>
+            <button class="icon-button nav-button home-button" id="home-button" type="button" aria-label="Go to Fanny home" title="Home (Alt+Home)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            </button>
+          </nav>
+          <form class="address-form" id="address-form" role="search">
+            <span class="address-leading-icon" aria-hidden="true">
+              <svg class="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <svg class="lock-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+            </span>
+            <input id="address-input" type="text" autocomplete="off" spellcheck="false" aria-label="Address or search" placeholder="Enter a URL or search the web">
+            <button class="address-clear icon-button" id="address-clear" type="button" aria-label="Clear address" title="Clear" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+            <button class="go-button" type="submit">Go <span aria-hidden="true">↵</span></button>
+          </form>
+          <button class="icon-button toolbar-menu-button" id="settings-button" type="button" aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.1 8.1 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8.1 8.1 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7.8 7.8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.1 8.1 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8.1 8.1 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7.8 7.8 0 0 1 0 2Z" transform="translate(-1 -1) scale(.96)"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-viewport" id="page-viewport" tabindex="-1">
+        <section class="home-page" id="home-page" aria-label="Fanny home">
+          <div class="home-content">
+            <div class="wordmark" aria-label="Fanny">
+              <span>F</span><span>a</span><span>n</span><span>n</span><span>y</span><span class="wordmark-period">.</span>
+            </div>
+            <p class="home-tagline">A little more room to browse.</p>
+            <form class="home-search-form" id="home-search-form" role="search">
+              <label class="sr-only" for="home-search-input">Enter a URL or search the web</label>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="home-search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Enter a URL or search the web">
+              <button class="go-button home-go-button" type="submit">Go <span aria-hidden="true">↵</span></button>
+            </form>
+            <section class="shortcuts-section" aria-labelledby="shortcuts-heading">
+              <div class="shortcuts-heading-row">
+                <h2 id="shortcuts-heading">Your shortcuts</h2>
+                <span class="shortcut-hint">Make this page yours</span>
+              </div>
+              <div class="shortcuts-grid" id="shortcuts-grid"></div>
+            </section>
+          </div>
+          <footer class="home-footer">
+            <p>Browse thoughtfully. Please respect the laws, terms, and rights that apply where you are.</p>
+            <div class="footer-links">
+              <button type="button" id="help-link">Help</button>
+              <span aria-hidden="true"></span>
+              <button type="button" id="footer-settings-link">Settings</button>
+              <span class="footer-build">Fanny · local</span>
+            </div>
+          </footer>
+        </section>
+        <section class="document-page" id="document-page" aria-label="Page preview" hidden></section>
+        <div class="engine-frame-host" id="engine-frame-host" aria-label="Browsing tabs" hidden></div>
+      </main>
+      <div class="status-bar" aria-live="polite">
+        <span class="status-indicator"><span class="status-pulse"></span><span id="status-text">Ready to browse</span></span>
+        <span class="engine-badge"><span aria-hidden="true">◇</span> Local proxy</span>
+      </div>
+    </div>
+
+    <dialog class="app-dialog" id="shortcut-dialog" aria-labelledby="shortcut-dialog-title">
+      <form class="dialog-form" id="shortcut-form">
+        <div class="dialog-heading">
+          <div><p class="dialog-eyebrow">YOUR SHORTCUTS</p><h2 id="shortcut-dialog-title">Add a shortcut</h2></div>
+          <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </div>
+        <label for="shortcut-name">Name</label>
+        <input id="shortcut-name" name="name" type="text" maxlength="24" placeholder="e.g. Reading list" required>
+        <label for="shortcut-url">Website address</label>
+        <input id="shortcut-url" name="url" type="text" maxlength="300" placeholder="e.g. example.com" required>
+        <p class="dialog-note">Shortcuts are saved on this device.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit">Save shortcut</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog info-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-form">
+        <div class="dialog-heading">
+          <div><p class="dialog-eyebrow">MAKE IT YOURS</p><h2 id="settings-title">Settings</h2></div>
+          <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </div>
+        <div class="setting-row"><div><strong>Proxy engine</strong><p>Scramjet v2 · local development</p></div><span class="setting-status">Local</span></div>
+        <div class="setting-row"><div><strong>Shortcuts</strong><p>Add, rename, and arrange favorites on your home page.</p></div></div>
+        <p class="dialog-note">This local development build connects to the Wisp service on this device. Remote browsing requires both local services to be running.</p>
+        <div class="dialog-actions"><button class="primary-button" type="button" data-close-dialog>Done</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog info-dialog" id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-form">
+        <div class="dialog-heading">
+          <div><p class="dialog-eyebrow">A QUICK GUIDE</p><h2 id="help-title">Help with Fanny</h2></div>
+          <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </div>
+        <div class="help-list">
+          <div><span>01</span><p><strong>Open a tab</strong><br>Use the plus button or press <kbd>Ctrl</kbd> + <kbd>T</kbd>.</p></div>
+          <div><span>02</span><p><strong>Go somewhere</strong><br>Type in the address bar and press <kbd>Enter</kbd>.</p></div>
+          <div><span>03</span><p><strong>Arrange shortcuts</strong><br>Open a tile’s menu to rename, move, or remove it. You can also drag tiles.</p></div>
+        </div>
+        <p class="dialog-note">This is an interface preview. Remote pages need an authorized Scramjet v2 deployment.</p>
+        <div class="dialog-actions"><button class="primary-button" type="button" data-close-dialog>Got it</button></div>
+      </div>
+    </dialog>
+
+    <div class="popover shortcut-popover" id="shortcut-menu" role="menu" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
